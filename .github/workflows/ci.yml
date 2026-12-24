@@ -13,22 +13,23 @@ jobs:
     name: Build & test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --all-extras --dev
       - run: make test
 
   # WS49 — vulnerability gate (osv-scanner). BLOCKING: reads uv.lock; tree clean.
-  # Pinned google/osv-scanner-action by SHA (v2.3.8).
+  # Pinned google/osv-scanner-action by SHA (v2.8.0; v2.8.1 is inside the 7-day
+  # release cooldown — bump to it after 2026-12-29).
   osv-scan:
     name: Vulnerability scan (osv-scanner)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run osv-scanner
-        uses: google/osv-scanner-action/osv-scanner-action@9a498708959aeaef5ef730655706c5a1df1edbc2 # v2.3.8
+        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
         with:
           # uv.lock is not auto-detected by the directory walk; scan it explicitly.
           scan-args: |-
@@ -42,8 +43,8 @@ jobs:
     name: Dependency freshness (report-only)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Report outdated dependencies
         run: |
           uv sync --all-extras --dev || true
