@@ -1,8 +1,8 @@
 # osv-scanner configuration (WS49 — vulnerability gate)
 #
 # Mandate: no shipping code with known security vulnerabilities. The CI `osv-scan`
-# job (.github/workflows/ci.yml) and `bun run vuln-scan` run osv-scanner over
-# this package's bun.lock using this config.
+# job (.github/workflows/ci.yml) and `make vuln-scan` run osv-scanner over
+# this package's uv.lock using this config.
 #
 # Default posture: NO ignores. A clean tree carries an empty file.
 #

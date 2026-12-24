@@ -2,9 +2,11 @@
 
 help:
 	@echo "Available targets:"
-	@echo "  test          - Run pytest suite"
-	@echo "  proto         - Regenerate Python bindings from vendored .proto files"
+	@echo "  test           - Run pytest suite"
+	@echo "  proto          - Regenerate Python bindings from vendored .proto files"
 	@echo "  build-binaries - Build Nuitka onefile binaries (requires nuitka)"
+	@echo "  vuln-scan      - Scan uv.lock for known vulnerabilities (requires osv-scanner)"
+	@echo "  deps-outdated  - List dependencies behind their latest published version"
 
 test:
 	uv run pytest -v
@@ -33,3 +35,9 @@ build-binaries:
 .PHONY: vuln-scan
 vuln-scan: ## Scan for known vulnerabilities (osv-scanner; reads uv.lock). Requires osv-scanner on PATH.
 	osv-scanner scan source --config=osv-scanner.toml --lockfile=uv.lock
+
+# --- Dependency freshness (mirrors the non-blocking CI deps-report) -----------
+.PHONY: deps-outdated
+deps-outdated: ## List outdated dependencies (uv pip list --outdated). Requires uv.
+	uv sync --all-extras --dev || true
+	uv pip list --outdated
